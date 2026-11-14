@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UDYAM — The hackathon platform built for builders">
+  <title>UDYAM — Build the Future</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <style>
+    /* Inline critical — prevents FOUC */
+    html { background: #0a0b0e; }
+    [data-theme="light"] html { background: #f0f4ff; }
+  </style>
+</head>
+<body>
+
+<!-- ── Fullscreen App Loader (Continuous Tracing & Falling Dot) ── -->
+<div id="app-loader" class="app-loader-screen" aria-live="assertive" aria-label="Loading UDYAM">
+  <div class="loader-logo-wrapper">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="loader-stroke-outer" d="M7 6V17C7 22.5 11 26.5 16 26.5C21 26.5 25 22.5 25 17V6" stroke="url(#loader-grad-u)" stroke-width="3" stroke-linecap="round"/>
+      <path class="loader-stroke-inner" d="M12 6V17C12 19.5 13.8 21.5 16 21.5C18.2 21.5 20 19.5 20 17V6" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.8" stroke-linecap="round"/>
+      <circle class="loader-drop-dot" cx="16" cy="17" r="1.8" fill="#ffffff" />
+      <defs>
+        <linearGradient id="loader-grad-u" x1="7" y1="6" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ffffff"/>
+          <stop offset="0.6" stop-color="#e0e7ff"/>
+          <stop offset="1" stop-color="#6366f1"/>
+        </linearGradient>
+        <linearGradient id="loader-grad-u-light" x1="7" y1="6" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#0f172a"/>
+          <stop offset="0.6" stop-color="#1e1b4b"/>
+          <stop offset="1" stop-color="#4f46e5"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="loader-brand-title">UDYAM</div>
+  <div class="loader-status-text">Discover · Connect · Create · Compete</div>
+</div>
+
+<!-- Background Layers -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-mesh" aria-hidden="true"></div>
+
+<!-- ── Navigation ───────────────────────────────────────────── -->
+<header class="navbar-wrapper">
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <!-- Left: Philosophy + Logo -->
+    <div class="nav-left">
+      <div class="nav-vedic-decor" aria-hidden="true">
+        <span class="vedic-glyph">✦</span>
+        <span class="vedic-phrase">Discover · Connect</span>
+      </div>
+      <a href="#" class="nav-brand" onclick="renderPage('home'); return false;">
+        <span class="brand-logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="udyam-logo-svg">
+            <!-- Modern Minimalist Geometric 'U' with SVG line tracing -->
+            <path class="u-stroke-outer" d="M7 6V17C7 22.5 11 26.5 16 26.5C21 26.5 25 22.5 25 17V6" stroke="url(#logo-grad-u)" stroke-width="3" stroke-linecap="round"/>
+            <path class="u-stroke-inner" d="M12 6V17C12 19.5 13.8 21.5 16 21.5C18.2 21.5 20 19.5 20 17V6" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Animated Drop Dot -->
+            <circle class="u-drop-dot" cx="16" cy="17" r="1.8" fill="#ffffff" />
+            <defs>
+              <linearGradient id="logo-grad-u" x1="7" y1="6" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff"/>
+                <stop offset="0.6" stop-color="#e0e7ff"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+              <linearGradient id="logo-grad-u-light" x1="7" y1="6" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#090d16"/>
+                <stop offset="0.55" stop-color="#1e1b4b"/>
+                <stop offset="1" stop-color="#4f46e5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">UDYAM</span>
+      </a>
+    </div>
+
+    <!-- Center: Links with Dropdowns -->
+    <div class="nav-center">
+      <ul class="nav-links">
+        <li class="nav-item dropdown">
+          <button class="nav-link-btn" aria-expanded="false">
+            Hackathons
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" onclick="renderPage('explore'); return false;">
+              <span class="dd-title">All Hackathons</span>
+              <span class="dd-desc">Explore active, upcoming and past sprints</span>
+            </a>
+            <a href="#" onclick="renderPage('explore'); openHackathonModal(); return false;">
+              <span class="dd-title">+ Host a Hackathon</span>
+              <span class="dd-desc">Launch a new challenge in seconds</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <button class="nav-link-btn" aria-expanded="false">
+            Community
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" onclick="renderPage('leaderboard'); return false;">
+              <span class="dd-title">Global Leaderboard</span>
+              <span class="dd-desc">Top teams and hacker rankings</span>
+            </a>
+            <a href="#" onclick="renderPage('home'); document.querySelector('.radar-section')?.scrollIntoView({behavior:'smooth'}); return false;">
+              <span class="dd-title">Team Radar</span>
+              <span class="dd-desc">Force graph of teams and skills</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="#" class="nav-link" onclick="renderPage('leaderboard'); return false;" data-page="leaderboard">Leaderboard</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right: Actions + CTA -->
+    <div class="nav-right">
+      <button class="cmd-btn" data-open-palette aria-label="Quick Search" title="Quick Search">
+        <svg class="cmd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="cmd-label">Quick Search</span>
+      </button>
+
+      <!-- Theme Toggle -->
+      <label class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <input type="checkbox" id="theme-checkbox" aria-hidden="true">
+        <div class="toggle-track">
+          <div class="toggle-thumb">
+            <span id="theme-icon">🌙</span>
+          </div>
+        </div>
+      </label>
+
+      <!-- Auth User Cluster / Sign In Button -->
+      <div id="nav-auth-container" class="nav-auth-wrap">
+        <button class="btn btn-ghost btn-sm" id="btn-open-auth" onclick="openAuthModal('login')">
+          Sign In
+        </button>
+      </div>
+
+      <!-- Pill Button matching CSky AI "Get early access" style -->
+      <button class="btn btn-nav-cta" onclick="renderPage('explore'); openHackathonModal();">
+        Get started
+      </button>
+
+      <div class="nav-vedic-decor nav-decor-right" aria-hidden="true">
+        <span class="vedic-phrase">Create · Compete</span>
+        <span class="vedic-glyph">✦</span>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ── Main App Container ────────────────────────────────────── -->
+<div id="app">
+  <main id="app-content" role="main" aria-live="polite">
+    <!-- Rendered by JS -->
+  </main>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">UDYAM</div>
+      <div class="footer-tagline">// Discover · Connect · Create · Compete</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#" onclick="renderPage('explore'); return false;">Explore</a></li>
+      <li><a href="#" onclick="renderPage('leaderboard'); return false;">Leaderboard</a></li>
+      <li><a href="#" onclick="Terminal.open(); return false;">Terminal</a></li>
+      <li><a href="#" onclick="Palette.open(); return false;">⌘K</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 UDYAM — Real data. No BS.</div>
+  </div>
+</footer>
+
+<!-- ── Terminal Easter Egg ───────────────────────────────────── -->
+<div id="terminal-overlay" class="terminal-overlay" role="dialog" aria-modal="true" aria-label="UDYAM Terminal">
+  <div class="terminal-window">
+    <div class="terminal-header">
+      <div class="term-dot red"></div>
+      <div class="term-dot yellow"></div>
+      <div class="term-dot green"></div>
+      <span class="terminal-title">udyam — bash — 80×24</span>
+      <button onclick="Terminal.close()" style="margin-left:auto;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;padding:0 4px" aria-label="Close terminal">✕</button>
+    </div>
+    <div class="terminal-body" id="terminal-output"></div>
+    <div class="terminal-input-row">
+      <span class="terminal-prompt">hackforge&gt;</span>
+      <input
+        type="text"
+        id="terminal-input"
+        class="terminal-input"
+        placeholder="type 'help' to get started…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Terminal input"
+      >
+    </div>
+  </div>
+</div>
+
+<!-- ── Command Palette ───────────────────────────────────────── -->
+<div id="palette-overlay" class="palette-overlay" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette-box">
+    <div class="palette-search">
+      <span class="palette-search-icon">🔍</span>
+      <input
+        type="text"
+        id="palette-input"
+        class="palette-input"
+        placeholder="Search commands, pages, actions…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Command search"
+      >
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div style="padding:10px 20px;border-top:1px solid var(--border);display:flex;gap:16px;font-size:0.72rem;color:var(--text-muted);font-family:var(--font-mono)">
+      <span><kbd style="background:var(--border);border-radius:3px;padding:2px 5px">↑↓</kbd> navigate</span>
+      <span><kbd style="background:var(--border);border-radius:3px;padding:2px 5px">↵</kbd> select</span>
+      <span><kbd style="background:var(--border);border-radius:3px;padding:2px 5px">esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal ─────────────────────────────────────────────────── -->
+<div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Modal</div>
+      <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ── Toast Container ───────────────────────────────────────── -->
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<!-- ── Scripts (order matters) ──────────────────────────────── -->
+<script src="js/db.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // Theme icon sync
+  document.getElementById('theme-checkbox').addEventListener('change', function() {
+    document.getElementById('theme-icon').textContent = this.checked ? '☀️' : '🌙';
+  });
+</script>
+
+</body>
+</html>

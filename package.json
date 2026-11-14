@@ -1,0 +1,10 @@
+{
+  "name": "udyam-backend",
+  "version": "1.0.0",
+  "description": "Production REST API backend for UDYAM Hackathon Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

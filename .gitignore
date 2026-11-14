@@ -1,0 +1,16 @@
+# Local junk / helper scripts (not part of the website)
+node_portable/
+patch_*.js
+fix_async.js
+test_syntax.js
+server_bg.ps1
+serve.ps1
+proxy*.ps1
+
+# Runtime data — each environment seeds its own fresh DB
+data/
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.vscode/
