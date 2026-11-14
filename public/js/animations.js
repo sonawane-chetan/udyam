@@ -400,10 +400,10 @@ const TeamRadar = (() => {
 
     if (!teams || teams.length === 0) {
       container.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);flex-direction:column;gap:12px;text-align:center">
-          <span style="font-size:3rem;opacity:0.3">🌐</span>
-          <div style="font-family:var(--font-heading);font-weight:700;color:var(--text-primary)">The radar is waiting for teams</div>
-          <div style="font-size:0.85rem;max-width:340px;line-height:1.5">When hackers create teams and pick their skills, they appear here as connected nodes — teams in cyan, skills in violet.</div>
+        <div class="radar-empty">
+          <span class="radar-empty-icon">🌐</span>
+          <div class="radar-empty-title">The radar is waiting for teams</div>
+          <div class="radar-empty-desc">When hackers create teams and pick their skills, they appear here as connected nodes — teams in cyan, skills in violet.</div>
           <button class="btn btn-primary btn-sm" onclick="renderPage('explore')">Browse Hackathons →</button>
         </div>`;
       return;

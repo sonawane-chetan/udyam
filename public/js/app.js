@@ -420,7 +420,7 @@ function renderDetail(hackId) {
             ${prizesCard}
             ${rulesCard}
           </div>` : ''}
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px">
+          <div class="overview-duo">
             <div class="bento-card">
               <div class="bento-icon cyan">📡</div>
               <div class="bento-card-title">Live Hype Score</div>
@@ -430,7 +430,7 @@ function renderDetail(hackId) {
             <div class="bento-card">
               <div class="bento-icon violet">🌐</div>
               <div class="bento-card-title">Team Radar</div>
-              <div id="detail-radar" style="height:200px;margin-top:16px"></div>
+              <div id="detail-radar" style="height:240px;margin-top:16px"></div>
             </div>
           </div>
         </div>
