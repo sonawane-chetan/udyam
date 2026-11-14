@@ -141,7 +141,10 @@ function serveStatic(req, res) {
           res.writeHead(404);
           res.end('Not Found');
         } else {
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.writeHead(200, {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-store'
+          });
           res.end(content);
         }
       });
@@ -150,7 +153,14 @@ function serveStatic(req, res) {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
+    // HTML: never cache (always fresh). CSS/JS: revalidate before use.
+    const cacheControl = ext === '.html'
+      ? 'no-store'
+      : (ext === '.css' || ext === '.js' ? 'no-cache' : 'public, max-age=3600');
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Cache-Control': cacheControl
+    });
     fs.createReadStream(filePath).pipe(res);
   });
 }
